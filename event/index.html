@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Event Booking Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">AENEXZ — <span>Events</span></div>
+    <div class="controls">
+      <select id="filterCategory" aria-label="Filter events by category">
+        <option value="all">All Categories</option>
+      </select>
+
+      <select id="sortBy" aria-label="Sort events">
+        <option value="date-asc">Date ↑</option>
+        <option value="date-desc">Date ↓</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+      </select>
+
+      <button id="themeToggle" title="Toggle theme" aria-pressed="false">🌙</button>
+      <button id="viewBookingsBtn" title="My Bookings">My Bookings</button>
+    </div>
+  </header>
+
+  <main id="app" class="container">
+    <section id="homeView" class="view">
+      <h1 class="hero">Upcoming Events</h1>
+      <div id="eventsList" class="events-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="bookingsView" class="view hidden">
+      <h1>My Bookings</h1>
+      <div id="bookingsList" class="bookings-list"></div>
+    </section>
+
+    <section id="eventDetailView" class="view hidden">
+      <button id="backToHome" class="link-like">← Back</button>
+      <div id="eventDetail"></div>
+    </section>
+
+    <section id="notFoundView" class="view hidden">
+      <h2>404 — Event Not Found</h2>
+      <p>Sorry, that event doesn't exist. Try returning to the home page.</p>
+      <button id="nfBack">Go Home</button>
+    </section>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <h2 id="modalTitle">Book Tickets</h2>
+      <form id="bookingForm">
+        <label>
+          Your Name
+          <input type="text" id="bookerName" required />
+        </label>
+        <label>
+          Number of Tickets
+          <input type="number" id="ticketCount" min="1" value="1" required />
+        </label>
+        <div id="modalMeta" class="muted small"></div>
+        <div class="modal-actions">
+          <button type="submit" class="primary">Confirm Booking</button>
+          <button type="button" id="modalCancel">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel (hidden by default) -->
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-header">
+      <h3>Admin Panel</h3>
+      <div>
+        <button id="adminClose">Close</button>
+      </div>
+    </div>
+    <div class="admin-body">
+      <form id="adminEventForm">
+        <input type="hidden" id="adminEventId" />
+        <label>Event Name<input id="adminName" required /></label>
+        <label>Category<input id="adminCategory" required /></label>
+        <label>Date<input id="adminDate" type="date" required /></label>
+        <label>Price<input id="adminPrice" type="number" min="0" required /></label>
+        <label>Available Seats<input id="adminSeats" type="number" min="0" required /></label>
+        <div class="admin-actions">
+          <button type="submit" class="primary">Save Event</button>
+          <button type="button" id="adminClear">Clear</button>
+        </div>
+      </form>
+
+      <h4>Existing Events</h4>
+      <div id="adminEventList" class="admin-list"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <small>Built with ❤️ — AENEXZ Tech Project</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
